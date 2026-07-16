@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "SecureSessionSync",
+  "version": "1.0.0",
+  "description": "Securely sync browser sessions (cookies & local storage) across devices using Google Drive and password-based encryption.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4RQ/EhS6Zu2SyCgUX4PQcVFgStd5VWNFNZ3yZVpQPlYvpXkBM35//P7PraSxR/W+WOAMmq265IOgI57JZrL4va03DBVWAixOnrHRzGV2Kltx+7yPOKiDBy+ujS8ZHl0jywJ7qaZqGCwpPQP8MQYoOnGDpl+OJPQcefh58ZbLCw325y05jhhCidcCImZRqwxOkK4eCdIkI8JFu9I4eMt2c4je1cdeyGzuQhmjcFpmWMSId2Bo7p/kRBJi2rqm9feGEoWcuPThF5LmHPj9W9GhTUDVx3UErq2lKC64du6UkK3Yav6tCLsiWeyT71ecPR9Z3OMM+RNAGyfpfHYc4bZ0jwIDAQAB",
+  "permissions": [
+    "cookies",
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
